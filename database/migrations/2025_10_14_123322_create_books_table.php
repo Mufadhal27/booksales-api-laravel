@@ -15,11 +15,11 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('description');
-            $table->decimal('price', 10, 2);
+            $table->integer('price');
             $table->integer('stock');
             $table->string('cover_photo')->nullable();
-            $table->foreignId('genre_id')->nullable()->constrained('genres')->onDelete('set null');
-            $table->foreignId('author_id')->constrained('authors')->onDelete('cascade');
+            $table->unsignedBigInteger('genre_id');
+            $table->unsignedBigInteger('author_id');
             $table->timestamps();
         });
     }
